@@ -1,0 +1,880 @@
+/* Importing fonts */
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Fixed: was 'boarder-box' */
+    font-family: "Poppins", sans-serif; /* Fixed: was 'sans-Serif' */
+}
+
+:root {
+    /* Colors */
+    --white-color: #fff;
+    --dark-color: #252525;
+    --primary-color: #3b141c;
+    --secondary-color: #f3961c;
+    --light-pink-color: #faf4f5;
+    --medium-gray-color: #ccc;
+    --color: #000000;
+
+    /* Font size */
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.12rem;
+    --font-size-l: 1.5rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.3rem;
+
+    /* Font weight */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Border radius */
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    /* Site max width */
+    --site-max-width: 1300px;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+img {
+    width: 100%;
+}
+
+/* Added for smooth scrolling transition */
+html {
+    scroll-behavior: smooth;
+}
+
+.section-content {
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: var(--site-max-width);
+}
+
+.section-title {
+    text-align: center;
+    padding: 60px 0 100px;
+    text-transform: uppercase;
+    font-size: var(--font-size-xl);
+}
+
+.section-title::after {
+    content: "";
+    width: 80px;
+    height: 5px;
+    display: block;
+    margin: 10px auto 0;
+    border-radius: var(--border-radius-s);
+    background: var(--secondary-color);
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    z-index: 5;
+    background: var(--primary-color);
+}
+
+.navbar .login-btn {
+    color: var(--white-color); /* Ginawang white ang text */
+    font-size: var(--font-size-m); /* Kaparehong laki ng nav-links */
+    font-weight: var(--font-weight-medium); /* Para hindi masyadong makapal */
+    padding: 10px 18px; /* Kaparehong padding ng nav-links */
+    border-radius: var(--border-radius-m);
+    transition: 0.3s ease;
+    text-transform: uppercase; /* Gawing ALL CAPS para mas professional tingnan */
+}
+
+header .navbar {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .nav-logo .logo-text {
+    color: var(--white-color);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.navbar .nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.navbar .nav-menu .nav-link {
+    padding: 10px 18px;
+    color: var(--white-color);
+    font-size: var(--font-size-m);
+    background: var(--primary-color); /* Fixed: was '--color-color-m' */
+    border-radius: var(--border-radius-m);
+    transition: 0.3s ease; /* Fixed: was '0.3 ease' */
+}
+
+.navbar .nav-menu .nav-link:hover {
+    color: var(--primary-color);
+    background: var(--secondary-color);
+}
+
+.navbar :where(#menu-close-button, #menu-open-button) {
+    display: none;
+}
+
+.hero-section {
+    min-height: 100vh;
+    background: var(--primary-color);
+}
+
+.hero-section .section-content {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--white-color);
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-section .hero-image-wrapper {
+    max-width: 900px; /* Fixed: was '900x' */
+    margin-right: 0px;
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-section .hero-image {
+    width: 650px;
+    height: auto;
+    object-fit: contain;
+}
+
+.hero-section .hero-details .title {
+    font-size: var(--font-size-xxl);
+    color: var(--secondary-color);
+    font-family: "Miniver", sans-serif;
+}
+
+.hero-section .hero-details .subtitle {
+    margin-top: 8px;
+    max-width: 100%; /* Fixed: was '150%' to prevent overflow */
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--white-color);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.hero-section .hero-details .description {
+    max-width: 70%;
+    margin: 24px 0 40px;
+    font-size: var(--font-size-l);
+    color: var(--medium-gray-color);
+}
+
+.hero-section .hero-details .button {
+    padding: 10px 30px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-m);
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease; /* Fixed: was '0.3ease' */
+}
+
+.hero-section .hero-details .button:hover,
+.hero-section .hero-details .contact-us {
+    color: var(--white-color);
+    border-color: var(--white-color);
+    background: transparent;
+}
+
+.hero-section .hero-details .contact-us {
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+    background: var(--secondary-color);
+}
+
+/* About section style */
+.about-section {
+    padding: 180px 0 120px;
+    background: var(--light-pink-color);
+}
+
+.about-section .section-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-section .about-image-wrapper .about-image {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius-circle);
+}
+
+.about-section .about-details .section-title {
+    padding: 0;
+}
+
+.about-section .about-details .text {
+    line-height: 30px;
+    margin: 50px 0 30px;
+    text-align: center;
+    font-size: var(--font-size-m);
+    color: #000000;
+}
+.social-link-list {
+  display: flex;
+  justify-content: center; /* Ito ang magpapagitna sa kanila */
+  align-items: center;
+  gap: 30 px;               /* Distansya sa pagitan ng mga icons */
+  margin-top: 20px;
+  width: 100%;             /* Siguraduhing sakop ang buong width */
+}
+
+.social-link {
+  text-decoration: none;
+  color: #333;
+  font-size: 25px;
+  transition: color 0.3s;/
+}
+
+.social-link:hover {
+  color: #007bff;
+}
+   
+/* Popup styles */
+.blur-bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    transition: 0.1s ease;
+}
+
+.show-popup .blur-bg-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.form-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    max-width: 720px;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    background: #fff;
+    border: 2px solid #fff;
+    transform: translate(-50%, -100%);
+
+    /* ITO ANG MAKAPAL NA SHADOW EFFECT */
+    box-shadow: 0 20px 50px rgba(132, 132, 138, 0.897), 
+                0 10px 20px rgba(185, 188, 194, 0.932);
+    
+    /* Optional: Dagdagan natin ng kaunting border para mas define ang gilid */
+    border: 1px solid rgba(136, 26, 209, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+.show-popup .form-popup {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, opacity 0.1s;
+}
+
+.form-popup .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #878484;
+    cursor: pointer;
+}
+
+.form-popup .form-box {
+    display: flex;
+}
+
+.form-box .form-details {
+    max-width: 330px;
+    display: flex;
+    color: #faf4f5;
+    padding: 0 20px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.login .form-details {
+    background: #3b141c;
+    background-size: cover;
+    background-position: center;
+}
+
+.signup .form-details {
+    background: #3b141c;
+    background-size: cover;
+    background-position: center;
+}
+
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-box .form-content {
+    width: 100%;
+    padding: 35px;
+}
+
+form .input-field {
+    height: 50px;
+    width: 100%;
+    margin-top: 20px;
+    position: relative;
+}
+
+form .input-field input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    padding: 0 15px;
+    font-size: 0.95rem;
+    border-radius: 3px;
+    border: 1px solid #717171;
+}
+
+.input-field input:focus {
+    border-color: #2ca136;
+}
+
+.input-field input:is(:focus, :valid) {
+    padding: 16px 15px 0;
+}
+
+form .input-field label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: #717171;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: 0.2s ease;
+}
+
+.input-field input:is(:focus, :valid) ~ label {
+    color: #3b141c;
+    font-size: 0.75rem;
+    transform: translateY(-120%);
+}
+
+.form-box a {
+    color: #3b141c;
+    text-decoration: none;
+}
+
+.form-box a:hover {
+    text-decoration: underline;
+}
+
+.form-box :where(.forgot-pass, .policy-text) {
+    display: inline-flex;
+    margin-top: 14px;
+    font-size: 0.95rem;
+}
+
+form button {
+    width: 100%;
+    outline: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 14px 0;
+    border-radius: 3px;
+    margin: 25px 0;
+    color: #fff;
+    cursor: pointer;
+    background: #3b141c;
+    transition: 0.2s ease;
+}
+
+form button:hover {
+    background: #3b141c;
+}
+
+.form-box .bottom-link {
+    text-align: center;
+}
+
+/* IPALIT MO ITO */
+.form-popup .signup {
+    display: none; /* Sa simula, tago ang signup */
+}
+
+/* Kapag may class na .show-signup ang form-popup */
+.form-popup.show-signup .login {
+    display: none; /* Itatago ang login box */
+}
+
+.form-popup.show-signup .signup {
+    display: flex; /* Ipapakita ang signup box */
+}
+
+.signup .policy-text {
+    display: flex;
+    align-items: center;
+}
+
+.signup .policy-text input {
+    width: 14px;
+    height: 14px;
+    margin-right: 7px;
+}
+
+@media (max-width: 760px) {
+    .form-popup {
+        width: 95%;
+    }
+
+    .form-box .form-details {
+        display: none;
+    }
+
+    .form-box .form-content {
+        padding: 30px 20px;
+    }
+}
+
+/* Testimonials section style */
+.testimonials-section {
+    padding: 120px 0;
+    background: var(--white-color);
+}
+
+.testimonials-section .section-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.testimonials-section .section-title {
+    padding: 0 0 60px;
+}
+
+.testimonials-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.testimonial {
+    background: var(--light-pink-color);
+    padding: 30px;
+    border-radius: var(--border-radius-s);
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.testimonial:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-image {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--border-radius-circle);
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid var(--secondary-color);
+}
+
+.testimonial-text {
+    font-size: var(--font-size-m);
+    color: var(--dark-color);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.testimonial-name {
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-color);
+}
+
+/* Contact section style */
+.contact-section {
+    padding: 120px 0;
+    background: var(--light-pink-color);
+}
+
+.contact-section .section-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-section .section-title {
+    padding: 0 0 60px;
+}
+
+.contact-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    background: var(--white-color);
+    padding: 20px;
+    border-radius: var(--border-radius-s);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.contact-info:hover {
+    transform: translateY(-5px);
+}
+
+.contact-info i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-right: 20px;
+}
+
+.contact-info p {
+    font-size: var(--font-size-m);
+    color: var(--dark-color);
+    margin: 0;
+}
+
+/* Responsive media query code for max width 900px */
+@media screen and (max-width: 900px) {
+    :root {
+        --font-size-m: 1rem; /* Fixed: was '1.rem' */
+        --font-size-l: 1.3rem; /* Fixed: was '1.3 rem' */
+        --font-size-xl: 1.5rem;
+        --font-size-xxl: 1.8rem;
+    }
+
+    .navbar :where(#menu-close-button, #menu-open-button) {
+        display: block;
+        font-size: var(--font-size-l);
+    }
+
+    .navbar #menu-close-button {
+        position: absolute;
+        right: 30px;
+        top: 30px;
+    }
+
+    .navbar #menu-open-button {
+        color: var(--white-color); /* Fixed: was 'v(ar--white-color)' */
+    }
+
+    .navbar .nav-menu {
+        display: block;
+        position: fixed;
+        left: -300px;
+        top: 0;
+        width: 300px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+        background: var(--white-color);
+        transition: left 0.2s ease;
+    }
+
+    body.show-mobile-menu .navbar .nav-menu {
+        left: 0;
+    }
+
+    .navbar .nav-menu .nav-link {
+        color: var(--dark-color);
+        display: block;
+        margin-top: 17px;
+        font-size: var(--font-size-l);
+    }
+
+    .hero-section .section-content {
+        gap: 50px;
+        text-align: center;
+        padding: 30px 20px 20px;
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .hero-section .section-content :is(.subtitle, .description) { /* Fixed: was '.subtit' */
+        max-width: 100%;
+    }
+
+    .hero-section .hero-details .buttons { /* Assuming this is for buttons, but in HTML it's .button */
+        justify-content: center;
+    }
+
+    /* Responsive testimonials */
+    .testimonials-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .testimonial {
+        padding: 20px;
+    }
+
+    /* Responsive contact */
+    .contact-info-list {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .contact-info {
+        padding: 15px;
+    }
+}
+
+
+/*NEW CUSTOM STYLE*/
+button, .nav-link, .button, .login-btn {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar .login-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: all 0.6s ease;
+}
+
+/* At ang hover effect para gumalaw yung kislap */
+.navbar .login-btn:hover::before {
+    left: 100%;
+}
+
+
+/* Para sa main button */
+.hero-section .hero-details .button:hover {
+    transform: translateY(-5px) scale(1.08); /* Aangat at lalaki */
+    box-shadow: 0 15px 30px rgba(243, 150, 28, 0.6); /* Eto yung orange glow */
+}
+
+.section-content:hover .section-title::after {
+    width: 120px; /* Hahaba yung orange line sa ilalim ng title pag ni-hover ang section */
+}
+/* Floating animation para sa Hero Image */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-section .hero-image {
+    animation: float 4s ease-in-out infinite; /* Aangat at bababa nang kusa */
+}
+
+.testimonial:hover {
+    background: var(--white-color) !important;
+    transform: scale(1.03) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-details .title, 
+.hero-details .subtitle, 
+.hero-details .description,
+.hero-details .buttons {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-details .subtitle { animation-delay: 0.2s; }
+.hero-details .description { animation-delay: 0.4s; }
+.hero-details .buttons { animation-delay: 0.6s; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-pink-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Gallery Section Styling */
+.gallery-section {
+    padding: 60px 0; /* Reduced padding for a tighter feel */
+    background: radial-gradient(circle, #f5f5f5 0%, #dcdcdc 100%); 
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-grid {
+    display: grid;
+    /* Made items smaller: minmax 220px instead of 280px */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px; 
+    padding: 0 5%; /* Tightened side padding */
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-item {
+    position: relative;
+    height: 280px; /* Reduced height from 350px */
+    overflow: hidden;
+    border-radius: 15px; /* Slightly tighter corners */
+    border: 3px solid white; /* Thinner border for elegance */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    /* Use 'springy' timing function for better feel */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Image Transitions */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%); /* Subtle desaturation for a moody look */
+    transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+/* Hover State */
+.gallery-item:hover {
+    transform: scale(1.05); /* Slight pop out instead of massive lift */
+    border-color: #f3961c;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%); /* Returns color on hover */
+}
+
+/* Improved Overlay (Glassmorphism) */
+.gallery-overlay {
+    position: absolute;
+    inset: 0; /* Shorthand for top/left/right/bottom: 0 */
+    background: rgba(59, 20, 28, 0.7); /* Maroon tint */
+    backdrop-filter: blur(4px); /* Blurs the image behind the text */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.overlay-text {
+    transform: translateY(15px);
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .overlay-text {
+    transform: translateY(0);
+}
+
+.overlay-text h4 {
+    font-size: 1.2rem;
+    color: #f3961c; /* Gold Title */
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.overlay-text p {
+    font-size: 0.85rem;
+    color: white;
+    opacity: 0.8;
+}
+
+/* Floating Animation - Subtler Movement */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.gallery-item {
+    animation: float 4s ease-in-out infinite;
+}
+
+.gallery-item:nth-child(even) {
+    animation-duration: 6s;
+    animation-delay: 1s;
+}
+
+.gallery-item:hover {
+    animation-play-state: paused;
+}
